@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-yuqRtTsrh5+eVPfRs5LXbunam7bXSYsKMYuQB5EctJw=' 'sha256-ChIWXOvrsoQVw46CVOw3DnjPewcwBJ7OYTTXkGMu8G4='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-yuqRtTsrh5+eVPfRs5LXbunam7bXSYsKMYuQB5EctJw=' 'sha256-/Rc/Ct/rrd2qcDR06Rc0qu6guQbnaODBlykSErQE7mQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Аренда детейлинг-бокса в Казани, 500 ₽/час | Detail RENCAR</title>
 <meta name="description" content="Тёплый бокс для детейлинга своими руками на Гвардейской, 54А. Химия, пылесосы, компрессор и торнадор в цене. Полировальные машинки 500 ₽/ч. Круглосуточно.">
@@ -24,7 +24,7 @@
 <link rel="preload" href="/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 
 <meta property="og:title" content="Detail RENCAR: бокс для детейлинга своими руками, Казань">
-<meta property="og:description" content="500 ₽/час, минимум 2 часа. Химия и оборудование в цене.">
+<meta property="og:description" content="500 ₽/час, минимум 2 часа. Химия и уборка в цене, полировальные машинки отдельно.">
 <link rel="preload" as="image" href="/view.webp" type="image/webp" fetchpriority="high" imagesrcset="/view-824.webp 824w, /view.webp 1648w" imagesizes="(max-width:1060px) 100vw, 824px">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "AutomotiveBusiness", "name": "Detail RENCAR", "url": "https://rencar16.ru/", "image": "https://rencar16.ru/og.jpg", "description": "Аренда тёплого бокса для детейлинга своими руками: химчистка салона и полировка.", "address": {"@type": "PostalAddress", "streetAddress": "Гвардейская ул., 54А", "addressLocality": "Казань", "addressCountry": "RU"}, "geo": {"@type": "GeoCoordinates", "latitude": 55.768775, "longitude": 49.176671}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "00:00", "closes": "23:59"}], "priceRange": "от 500 ₽/час", "sameAs": ["https://www.avito.ru/7995969773"], "telephone": "+79172289232"}</script>
 <style>
@@ -283,6 +283,7 @@ footer.ft .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wr
 #toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--text);color:var(--bg);padding:10px 16px;border-radius:var(--r2);font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:60;max-width:calc(100% - 32px)}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 .mbar{display:none}
+#req{scroll-margin-top:104px}
 
 @media (max-width:1240px){.nav{gap:16px}.eqg{grid-template-columns:minmax(0,1fr)}.eq4{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (max-width:1060px){
@@ -327,6 +328,7 @@ footer.ft .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wr
   .mbar .p{flex:1;font-size:13px;color:var(--mute);line-height:1.2;padding-left:6px}
   .mbar .p b{display:block;color:var(--text);font-size:16px}
   .mbar .btn{height:44px}
+  .mbar.off{display:none}
   footer.ft{padding-bottom:90px}
   #toast{bottom:86px}
 }
@@ -371,11 +373,11 @@ footer.ft .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wr
           <div class="pop" id="pop" hidden role="dialog" aria-live="polite"></div>
           <button class="btn btn-line go3d" id="go3d" type="button">Осмотреть бокс</button>
           <div class="photos" id="photos" hidden>
-            <figure class="p0"><img src="/garage_wide.jpg" alt="Бокс Detail RENCAR, фото владельца" loading="lazy"><figcaption>Бокс, фото владельца</figcaption></figure>
-            <figure><img src="/chem.jpg" alt="Полка с автохимией для салона" loading="lazy"><figcaption>Химия</figcaption></figure>
-            <figure><img src="/rupes.jpg" alt="Полировальная машинка Rupes и круги" loading="lazy"><figcaption>Rupes и круги</figcaption></figure>
-            <figure><img src="/corner.jpg" alt="Полки с химией и микрофиброй" loading="lazy"><figcaption>Микрофибра</figcaption></figure>
-            <figure><img src="/vac_heater.jpg" alt="Пылесосы и обогреватель под верстаком" loading="lazy"><figcaption>Пылесосы, обогреватель</figcaption></figure>
+            <figure class="p0"><img src="/garage_wide.jpg" alt="Бокс Detail RENCAR, фото владельца" loading="lazy" fetchpriority="low" decoding="async"><figcaption>Бокс, фото владельца</figcaption></figure>
+            <figure><img src="/chem.jpg" alt="Полка с автохимией для салона" loading="lazy" fetchpriority="low" decoding="async"><figcaption>Химия</figcaption></figure>
+            <figure><img src="/rupes.jpg" alt="Полировальная машинка Rupes и круги" loading="lazy" fetchpriority="low" decoding="async"><figcaption>Rupes и круги</figcaption></figure>
+            <figure><img src="/corner.jpg" alt="Полки с химией и микрофиброй" loading="lazy" fetchpriority="low" decoding="async"><figcaption>Микрофибра</figcaption></figure>
+            <figure><img src="/vac_heater.jpg" alt="Пылесосы и обогреватель под верстаком" loading="lazy" fetchpriority="low" decoding="async"><figcaption>Пылесосы, обогреватель</figcaption></figure>
           </div>
           <div class="vbar">
             <div class="seg" role="group" aria-label="Что показать">
@@ -390,7 +392,7 @@ footer.ft .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wr
           <div><b>500 ₽/час</b>минимум 2 часа</div>
           <div><b>Химия в цене</b>для химчистки салона</div>
           <div><b>Тепло</b>обогреватели в цене</div>
-          <div><b>Круглосуточно</b>время по записи</div>
+          <div><b>Круглосуточно</b>по записи, ответ на сообщения 7:00–22:00</div>
         </div>
       </div>
 
@@ -421,6 +423,7 @@ footer.ft .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wr
             <div class="row"><span>Итого</span><b id="tot">1 000 ₽</b></div>
             <div class="lines" id="lines">Бокс 2 ч × 500 ₽</div>
             <div class="hint" id="hint" hidden></div>
+            <div class="hint" id="clip" hidden></div>
             <div class="warn">Задержка от 5 минут считается ещё одним часом.</div>
           </div>
           <button class="btn btn-red cta" type="button" id="ask">Запросить время</button>
@@ -442,7 +445,8 @@ footer.ft .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wr
               <a class="btn btn-red" id="wa" href="https://max.ru/u/f9LHodD0cOIgGlw8gD3zqgvpLDFHEpddMjt0l1WTvVkhhOlVSx22GGsohjE" target="_blank" rel="noopener">Написать в Макс</a>
               <a class="btn btn-line" id="av" href="https://www.avito.ru/7995969773" target="_blank" rel="noopener">Написать на Авито</a>
             </div>
-            <p class="note">Свободное время подтверждает владелец бокса, сайт сам ничего не бронирует. Текст запроса копируется, вставьте его в чат Макс или Авито.</p>
+            <p class="note">Не открылся MAX или Авито? Позвоните: <a href="tel:+79172289232">+7 917 228-92-32</a></p>
+            <p class="note">Свободное время подтверждает владелец бокса, сайт сам ничего не бронирует. На сообщения он отвечает с 7:00 до 22:00. Текст запроса копируется, вставьте его в чат Макс или Авито.</p>
             <p class="note">Текст собирается прямо в браузере, сайт ничего не отправляет и не хранит. <a href="/privacy.html">Как обрабатываются данные</a></p>
           </div>
         </div>
@@ -458,6 +462,7 @@ footer.ft .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wr
             
           </ul>
           <a class="btn btn-red cta" id="wa2" href="https://max.ru/u/f9LHodD0cOIgGlw8gD3zqgvpLDFHEpddMjt0l1WTvVkhhOlVSx22GGsohjE" target="_blank" rel="noopener">Уточнить стоимость и время</a>
+          <p class="note" style="margin-top:10px">Или <a href="https://www.avito.ru/7995969773" target="_blank" rel="noopener">напишите на Авито</a>, или позвоните: <a href="tel:+79172289232">+7 917 228-92-32</a>.</p>
         </div>
       </aside>
     </div>
@@ -467,7 +472,7 @@ footer.ft .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wr
 <section class="sec" id="equip">
   <div class="wrap">
     <div class="sh"><div><h2>Оборудование и материалы</h2></div><p>Фото настоящие, из бокса на Гвардейской. С пометкой «В цене» входит в аренду, с красной пометкой оплачивается отдельно.</p></div>
-    <div class="eqg"><div class="grp"><div class="gl"><span class="tag in">Входит в аренду</span></div><div class="eq eq4"><article class="card"><div class="im"><img src="/chem.jpg" alt="Автохимия Detail и Grass на полке" loading="lazy"></div><div class="bd"><h3>Химия для салона</h3><p>Для кожи, пластика, ткани, стёкол и дисков.</p><span class="tag in">В цене</span></div></article><article class="card"><div class="im"><img src="/corner.jpg" alt="Микрофибра и кисти на полках" loading="lazy"></div><div class="bd"><h3>Салфетки, кисти, расходники</h3><p>Микрофибра, щётки и распылители, указаны в объявлении.</p><span class="tag in">В цене</span></div></article><article class="card"><div class="im"><img src="/vac_heater.jpg" alt="Пылесосы и обогреватель" loading="lazy"></div><div class="bd"><h3>Два пылесоса</h3><p>Моющий и обычный. Обогреватели тоже в цене.</p><span class="tag in">В цене</span></div></article><article class="card"><div class="im"><img src="/hose.jpg" alt="Верстак и шланг компрессора в боксе" loading="lazy"></div><div class="bd"><h3>Компрессор и торнадор</h3><p>Торнадор чистит сжатым воздухом с химией щели, ткань и пластик.</p><span class="tag in">В цене</span></div></article></div></div><div class="grp"><div class="gl"><span class="tag pay">Оплачивается отдельно</span></div><div class="eq eq2"><article class="card"><div class="im"><img src="/rupes.jpg" alt="Полировальная машинка Rupes" loading="lazy"></div><div class="bd"><h3>Полировальные машинки</h3><p>Роторная и эксцентриковая, каждая отдельно.</p><span class="tag pay">500 ₽/ч</span></div></article><article class="card"><div class="im"><img src="/shelf_rupes.jpg" alt="Пасты для полировки на полке" loading="lazy"></div><div class="bd"><h3>Полировальная паста</h3><p>Для полировки кузова, порциями по 50 г.</p><span class="tag pay">350 ₽ / 50 г</span></div></article></div></div></div>
+    <div class="eqg"><div class="grp"><div class="gl"><span class="tag in">Входит в аренду</span></div><div class="eq eq4"><article class="card"><div class="im"><img src="/chem.jpg" alt="Автохимия Detail и Grass на полке" loading="lazy" fetchpriority="low" decoding="async"></div><div class="bd"><h3>Химия для салона</h3><p>Для кожи, пластика, ткани, стёкол и дисков.</p><span class="tag in">В цене</span></div></article><article class="card"><div class="im"><img src="/corner.jpg" alt="Микрофибра и кисти на полках" loading="lazy" fetchpriority="low" decoding="async"></div><div class="bd"><h3>Салфетки, кисти, расходники</h3><p>Микрофибра, щётки и распылители, указаны в объявлении.</p><span class="tag in">В цене</span></div></article><article class="card"><div class="im"><img src="/vac_heater.jpg" alt="Пылесосы и обогреватель" loading="lazy" fetchpriority="low" decoding="async"></div><div class="bd"><h3>Два пылесоса</h3><p>Моющий и обычный. Обогреватели тоже в цене.</p><span class="tag in">В цене</span></div></article><article class="card"><div class="im"><img src="/hose.jpg" alt="Верстак и шланг компрессора в боксе" loading="lazy" fetchpriority="low" decoding="async"></div><div class="bd"><h3>Компрессор и торнадор</h3><p>Торнадор чистит сжатым воздухом с химией щели, ткань и пластик.</p><span class="tag in">В цене</span></div></article></div></div><div class="grp"><div class="gl"><span class="tag pay">Оплачивается отдельно</span></div><div class="eq eq2"><article class="card"><div class="im"><img src="/rupes.jpg" alt="Полировальная машинка Rupes" loading="lazy" fetchpriority="low" decoding="async"></div><div class="bd"><h3>Полировальные машинки</h3><p>Роторная и эксцентриковая, каждая отдельно.</p><span class="tag pay">500 ₽/ч</span></div></article><article class="card"><div class="im"><img src="/shelf_rupes.jpg" alt="Пасты для полировки на полке" loading="lazy" fetchpriority="low" decoding="async"></div><div class="bd"><h3>Полировальная паста</h3><p>Для полировки кузова, порциями по 50 г.</p><span class="tag pay">350 ₽ / 50 г</span></div></article></div></div></div>
   </div>
 </section>
 
@@ -546,7 +551,7 @@ footer.ft .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wr
         <details><summary>Можно ли помыть кузов?</summary><p>Нет. Бокс для детейлинга: химчистки салона, полировки и нанесения защитных составов. Мыть кузов внутри нельзя.</p></details>
         <details><summary>Что, если не успею за 2 часа?</summary><p>Согласуйте продление с владельцем, 500 ₽ за каждый час. При задержке на 5 минут начисляется ещё один час аренды.</p></details>
         <details><summary>Нужно ли привозить свою химию?</summary><p>Нет, химия для салона входит в аренду. Полировальная паста оплачивается отдельно, 350 ₽ за 50 г.</p></details>
-        <details><summary>Можно ли приехать ночью?</summary><p>Бокс работает круглосуточно. Время визита и порядок доступа согласуйте заранее.</p></details>
+        <details><summary>Можно ли приехать ночью?</summary><p>Бокс работает круглосуточно. На сообщения владелец отвечает с 7:00 до 22:00, поэтому ночной визит согласуйте заранее, днём или вечером.</p></details>
         <details><summary>Сколько стоит оборудование для полировки?</summary><p>Роторная и эксцентриковая машинки по 500 ₽ в час, паста 350 ₽ за 50 г. Свой вариант можно посчитать вверху страницы.</p></details>
         <details><summary>Тепло ли в боксе зимой?</summary><p>Да, в боксе есть обогреватели, они входят в стоимость аренды.</p></details>
         <details><summary>Как узнать, свободен ли бокс?</summary><p>Отправьте запрос с датой и временем через калькулятор. Владелец ответит и подтвердит.</p></details>
@@ -562,6 +567,7 @@ footer.ft .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wr
           <dl>
             <dt>Адрес</dt><dd>Казань, Гвардейская ул., 54А, район Аметьево</dd>
             <dt>Режим</dt><dd>Круглосуточно, по записи</dd>
+            <dt>Отвечаем</dt><dd>с 7:00 до 22:00</dd>
             <dt>Телефон</dt><dd><a href="tel:+79172289232">+7 917 228-92-32</a></dd>
             <dt>MAX</dt><dd><a href="https://max.ru/u/f9LHodD0cOIgGlw8gD3zqgvpLDFHEpddMjt0l1WTvVkhhOlVSx22GGsohjE" target="_blank" rel="noopener">Написать владельцу</a></dd>
             <dt>Как попасть</dt><dd>После подтверждения пришлём инструкцию по проезду и доступу</dd>
@@ -582,7 +588,7 @@ footer.ft .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wr
   </div>
 </footer>
 
-<div class="mbar"><div class="p"><b id="mtot">1 000 ₽</b>аренда на 2 часа</div><a class="btn btn-red" href="#rent" data-open-req>Запросить время</a></div>
+<div class="mbar"><div class="p"><b id="mtot">1 000 ₽</b>итого за 2 часа</div><a class="btn btn-red" href="#rent" data-open-req>Запросить время</a></div>
 
 <script>
 window.__PANO={src:'/pano.jpg',srcM:'/pano_m.jpg',lon:[-62,62],lat:[-40,46],flipX:false};
@@ -601,7 +607,7 @@ const rub=n=>Math.round(n).toLocaleString('ru-RU').replace(/\s/g,' ')+' ₽';
 const hw=n=>n%10===1&&n%100!==11?'час':(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?'часа':'часов');
 
 /* ---------- калькулятор ---------- */
-const S={h:CFG.minH,day:false,rot:0,ecc:0,paste:0,d:'0'};
+const S={h:CFG.minH,day:false,rot:0,ecc:0,rotW:0,eccW:0,paste:0,d:'0'};
 const maxM=()=>S.day?0:S.h;
 function calc(){
   let total,lines=[];
@@ -619,14 +625,15 @@ function render(){
   document.querySelectorAll('#chips .chip').forEach(c=>c.setAttribute('aria-pressed',S.day?c.dataset.h==='day':(+c.dataset.h===S.h)));
   $('#hv').textContent=S.day?'сутки':`${S.h} ${hw(S.h)}`;
   $('#hm').disabled=!S.day&&S.h<=CFG.minH; $('#hp').disabled=S.day||S.h>=CFG.maxH;
-  S.rot=Math.min(S.rot,maxM());S.ecc=Math.min(S.ecc,maxM());
+  S.rot=Math.min(S.rotW,maxM());S.ecc=Math.min(S.eccW,maxM());
+  {const c=$('#clip'),cut=!S.day&&(S.rotW>S.rot||S.eccW>S.ecc);c.hidden=!cut;if(cut)c.textContent=`Машинки не могут работать дольше аренды, поэтому уменьшили их до ${S.h} ч. Увеличите аренду — время машинок вернётся.`}
   ['rot','ecc'].forEach(k=>{$('#o-'+k).classList.toggle('dis',S.day);$('#'+k+'v').textContent=S.day?'в цене':`${S[k]} ч`});
   $('#pv').textContent=`${S.paste*CFG.pasteG} г`;
   const r=calc();
   $('#tot').textContent=rub(r.total);
   $('#lines').textContent=r.lines.join(', ');
   $('#mtot').textContent=rub(r.total);
-  $('#mtot').nextSibling.textContent=S.day?'аренда на сутки':`аренда на ${S.h} ${hw(S.h)}`;
+  $('#mtot').nextSibling.textContent=S.day?'итого за сутки':`итого за ${S.h} ${hw(S.h)}`;
   const hourly=S.h*CFG.rate+(S.rot+S.ecc)*CFG.machine;
   const h=$('#hint');
   if(!S.day&&hourly>CFG.day){h.hidden=false;h.innerHTML=`Сутки со всем оборудованием стоят ${rub(CFG.day)}, это на ${rub(hourly-CFG.day)} меньше. <button type="button" id="todays">Выбрать сутки</button>`;$('#todays').onclick=()=>{S.day=true;render()}}
@@ -636,7 +643,7 @@ function render(){
 $('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;if(b.dataset.h==='day'){S.day=true}else{S.day=false;S.h=+b.dataset.h}render()});
 $('#hm').onclick=()=>{if(S.day){S.day=false;S.h=CFG.maxH}else S.h=Math.max(CFG.minH,S.h-1);render()};
 $('#hp').onclick=()=>{if(S.day)return;S.h=Math.min(CFG.maxH,S.h+1);render()};
-document.querySelectorAll('.qty button').forEach(b=>b.onclick=()=>{const k=b.dataset.k,v=+b.dataset.v;if(k==='paste')S.paste=Math.max(0,Math.min(10,S.paste+v));else S[k]=Math.max(0,Math.min(maxM(),S[k]+v));render()});
+document.querySelectorAll('.qty button').forEach(b=>b.onclick=()=>{const k=b.dataset.k,v=+b.dataset.v;if(k==='paste')S.paste=Math.max(0,Math.min(10,S.paste+v));else S[k+'W']=Math.max(0,Math.min(maxM(),S[k]+v));render()});
 
 /* запрос времени */
 const tsel=$('#time');
@@ -656,7 +663,8 @@ function slotsLeftToday(){const k=kzn();return [...tsel.options].filter(o=>slotM
 function setDay(n){const k=kzn();$('#date').min=k.date;$('#date').value=addDays(k.date,n);syncSlots()}
 function pickChip(d){S.d=d;document.querySelectorAll('#days .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.d===d))}
 /* поздно вечером «Сегодня» уже не выбрать: по умолчанию завтра */
-if(slotsLeftToday()===0){pickChip('1');setDay(1)}else setDay(0);
+if(slotsLeftToday()===0)setDay(1);else setDay(0);
+pickChip('n');$('#date').disabled=$('#time').disabled=true;
 $('#days').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b||b.disabled)return;pickChip(b.dataset.d);if(b.dataset.d==='0'||b.dataset.d==='1')setDay(+b.dataset.d);$('#date').disabled=$('#time').disabled=S.d==='n';if(S.d==='x')$('#date').focus();buildMsg()});
 $('#date').onchange=()=>{const k=kzn();if(!$('#date').value||$('#date').value<k.date)$('#date').value=k.date;const d=$('#date').value;pickChip(d===k.date?'0':d===addDays(k.date,1)?'1':'x');syncSlots();buildMsg()};
 tsel.onchange=buildMsg;
@@ -672,7 +680,9 @@ function buildMsg(){
   $('#av').onclick=()=>copyText(txt,'Текст запроса скопирован. Вставьте его в чат на Авито.');
 }
 $('#ask').onclick=()=>{const q=$('#req');q.hidden=false;$('#ask').hidden=true;buildMsg();q.querySelector('.chip').focus()};
-document.querySelectorAll('[data-open-req]').forEach(a=>a.addEventListener('click',()=>{selTab('self');setTimeout(()=>{$('#req').hidden=false;$('#ask').hidden=true;buildMsg()},300)}));
+document.querySelectorAll('[data-open-req]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();selTab('self');const q=$('#req');q.hidden=false;$('#ask').hidden=true;buildMsg();requestAnimationFrame(()=>{q.scrollIntoView({block:'start',behavior:'smooth'});const c=q.querySelector('.chip');if(c)c.focus({preventScroll:true})})}));
+/* пока форма запроса на экране, нижняя панель не мешает */
+if('IntersectionObserver' in window){const mb=document.querySelector('.mbar');new IntersectionObserver(es=>es.forEach(x=>mb&&mb.classList.toggle('off',x.isIntersecting&&!$('#req').hidden))).observe($('#req'))}
 $('#wa2').onclick=()=>copyText('Здравствуйте! Интересует работа мастера. Подскажите стоимость и свободное время?','Текст скопирован. Вставьте его в чат Макс.');
 
 document.querySelectorAll('.mnav a').forEach(a=>a.addEventListener('click',()=>a.closest('details').open=false));
@@ -751,7 +761,7 @@ function openPop(i,d){
   d.querySelector('button').setAttribute('aria-expanded','true');openI=i;
   pop.innerHTML=`${h.img?`<img class="ph" src="${h.img}" alt="">`:''}<h3>${h.t}<span class="tag ${h.pay?'pay':'in'}">${h.pay||'В цене'}</span></h3><p>${h.d}</p>${h.add?`<button class="btn btn-red" type="button" id="addm">Выбрать машинку в расчёте</button>`:''}`;
   pop.hidden=false;placePop();
-  const b=$('#addm');if(b)b.onclick=()=>{S.day=false;render();closePop();selTab('self');$('#o-rot').scrollIntoView({block:'center',behavior:'smooth'});$('#o-rot').animate([{outline:'2px solid var(--red)'},{outline:'2px solid transparent'}],{duration:1400})};
+  const b=$('#addm');if(b)b.onclick=()=>{if(!S.day&&!S.rotW)S.rotW=1;render();closePop();selTab('self');$('#o-rot').scrollIntoView({block:'center',behavior:'smooth'});$('#o-rot').animate([{outline:'2px solid var(--red)'},{outline:'2px solid transparent'}],{duration:1400})};
 }
 function closePop(){pop.hidden=true;openI=-1;HS.forEach(x=>x.el.querySelector('button').setAttribute('aria-expanded','false'))}
 function placePop(){if(openI<0||isPhone)return;const el=HS[openI].el,r=viewer.getBoundingClientRect(),x=parseFloat(el.style.left),y=parseFloat(el.style.top);let L=x+18,T=y-20;if(L+290>r.width)L=x-298;if(T+pop.offsetHeight>r.height-56)T=r.height-56-pop.offsetHeight;pop.style.left=Math.max(8,L)+'px';pop.style.top=Math.max(8,T)+'px'}
