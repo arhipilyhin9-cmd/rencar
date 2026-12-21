@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-yuqRtTsrh5+eVPfRs5LXbunam7bXSYsKMYuQB5EctJw=' 'sha256-/Rc/Ct/rrd2qcDR06Rc0qu6guQbnaODBlykSErQE7mQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-yuqRtTsrh5+eVPfRs5LXbunam7bXSYsKMYuQB5EctJw=' 'sha256-/Rc/Ct/rrd2qcDR06Rc0qu6guQbnaODBlykSErQE7mQ=' 'sha256-lBEzTaqGkidfGLG0fW2DheupFGqEAGonTeEbMDQBrDA=' https://mc.yandex.ru https://mc.yandex.com https://yastatic.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://mc.yandex.ru https://mc.yandex.com; font-src 'self'; connect-src 'self' https://mc.yandex.ru https://mc.yandex.com wss://mc.yandex.ru wss://mc.yandex.com; frame-src blob: https://mc.yandex.ru https://mc.yandex.com; child-src blob: https://mc.yandex.ru https://mc.yandex.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Аренда детейлинг-бокса в Казани, 500 ₽/час | Detail RENCAR</title>
 <meta name="description" content="Тёплый бокс для детейлинга своими руками на Гвардейской, 54А. Химия, пылесосы, компрессор и торнадор в цене. Полировальные машинки 500 ₽/ч. Круглосуточно.">
@@ -583,7 +583,7 @@ footer.ft .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wr
 <footer class="ft">
   <div class="wrap">
     <span><b style="color:var(--text)">Detail RENCAR</b> · детейлинг самообслуживания, Казань, Гвардейская ул., 54А</span>
-    <span class="owner">Курмакаев Ренат Фяритович · <a href="/privacy.html">Политика обработки персональных данных</a> · 3D-обзор: визуализация по фото владельца</span>
+    <span class="owner">Курмакаев Ренат Фяритович · <a href="/privacy.html">Политика обработки персональных данных</a> · <a href="/consent.html">Согласие на cookies и Метрику</a> · 3D-обзор: визуализация по фото владельца</span>
 
   </div>
 </footer>
@@ -824,6 +824,26 @@ $('#mph').onclick=()=>{closePop();viewer.classList.add('ph');$('#photos').hidden
 $('#go3d').onclick=()=>startLive();
 if(!isPhone){('requestIdleCallback' in window?requestIdleCallback:setTimeout)(()=>startLive(),{timeout:1500})}
 else{viewer.classList.add('static');HS.forEach(h=>h.el.hidden=true);requestAnimationFrame(()=>requestAnimationFrame(placeHS))}
+</script>
+
+<div class="cookie" id="cookie" hidden role="dialog" aria-label="Согласие на аналитику">
+  <p>Сайт может использовать Яндекс Метрику, чтобы понимать, какие разделы полезны. Она ставит cookies и получает обезличенные данные о посещении. Без вашего согласия Метрика не загружается. <a href="/consent.html">Подробнее</a></p>
+  <div><button class="btn btn-red" type="button" id="ck-yes">Согласен</button><button class="btn btn-line" type="button" id="ck-no">Не согласен</button></div>
+</div>
+<style>.cookie{position:fixed;left:12px;right:12px;bottom:12px;z-index:70;max-width:560px;margin:0 auto;background:var(--s1);border:1px solid var(--line2);border-radius:10px;padding:14px;box-shadow:0 12px 40px var(--c8);font-size:13px;color:var(--mute)}.cookie div{display:flex;gap:8px;margin-top:10px}.cookie .btn{height:40px;flex:1}.cookie a{color:var(--text)}@media (max-width:640px){.cookie{bottom:76px}}</style>
+<script>
+(function(){
+  /* Яндекс Метрика: только после явного согласия, без Вебвизора. Отказ запоминается, повторно не спрашиваем. */
+  var ID=115241928,K='rencar-metrika-consent',box=document.getElementById('cookie');
+  function load(){(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js','ym');
+    ym(ID,'init',{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:false})}
+  var v=null;try{v=localStorage.getItem(K)}catch(e){}
+  if(v==='yes')load();else if(v!=='no')box.hidden=false;
+  document.getElementById('ck-yes').onclick=function(){try{localStorage.setItem(K,'yes')}catch(e){}box.hidden=true;load()};
+  /* Цели Метрики: звонок, MAX, запрос времени. Срабатывают только если Метрика уже загружена (было согласие). */
+  document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('a,button'):null;if(!a||typeof window.ym!=='function')return;var h=a.getAttribute('href')||'',g=null;if(h.indexOf('tel:')===0)g='call';else if(h.indexOf('max.ru')>-1)g='max';else if(a.hasAttribute('data-open-req'))g='request';if(g)window.ym(ID,'reachGoal',g)},true);
+  document.getElementById('ck-no').onclick=function(){try{localStorage.setItem(K,'no')}catch(e){}box.hidden=true};
+})();
 </script>
 
 
